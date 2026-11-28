@@ -294,9 +294,8 @@
     <div class="toast" id="toast"></div>
   </div>
   <script>
-    const KEY = "daohe-sports-v5";
-    const DEMO_CODE = "123456";
-    const DEMO_USER = { id: "u1", name: "陈思远", phone: "13876021203", role: "队长", no: 11, company: "道合运动羽毛球队" };
+    const KEY = "daohe-sports-prod-v1";
+    window.DAOHE_API = window.DAOHE_API || "";
     const DEFAULT_REMIND = { wechat: true, sms: true, day: true, hour: true };
     const DEFAULT_FINE = { lateBase: 10, lateStepMin: 15, lateStepFee: 5, absentFee: 30, graceMin: 10, leaveExempt: true };
     const VENUES = {
@@ -319,301 +318,119 @@
       "访客证件与安全告知安排",
       "茶歇、座次与合影点位确认"
     ];
-    const MEMBERS = [
-      { id: "u1", name: "陈思远", phone: "13876021203", role: "队长", no: 11, pastAtt: 18, pastGames: 22, pastWins: 14 },
-      { id: "u2", name: "林晓梅", phone: "13977108826", role: "副队长", no: 7, pastAtt: 17, pastGames: 21, pastWins: 13 },
-      { id: "u3", name: "黄启明", phone: "13707891245", role: "队员", no: 23, pastAtt: 15, pastGames: 18, pastWins: 9 },
-      { id: "u4", name: "韦丽", phone: "15007720819", role: "队员", no: 8, pastAtt: 16, pastGames: 19, pastWins: 11 },
-      { id: "u5", name: "赵子涵", phone: "13607738841", role: "队员", no: 15, pastAtt: 14, pastGames: 17, pastWins: 8 },
-      { id: "u6", name: "周敏", phone: "15878110027", role: "队员", no: 4, pastAtt: 13, pastGames: 16, pastWins: 7 },
-      { id: "u7", name: "潘海涛", phone: "13377165508", role: "队员", no: 21, pastAtt: 16, pastGames: 20, pastWins: 12 },
-      { id: "u8", name: "阮秋月", phone: "15977743361", role: "队员", no: 9, pastAtt: 15, pastGames: 18, pastWins: 9 },
-      { id: "u9", name: "蒋文博", phone: "18607715520", role: "队员", no: 6, pastAtt: 14, pastGames: 17, pastWins: 8 },
-      { id: "u10", name: "梁志远", phone: "13507726601", role: "队员", no: 33, pastAtt: 12, pastGames: 15, pastWins: 6 },
-      { id: "u11", name: "覃小雨", phone: "18807739915", role: "队员", no: 12, pastAtt: 14, pastGames: 16, pastWins: 9 },
-      { id: "u12", name: "莫浩然", phone: "13607754428", role: "队员", no: 5, pastAtt: 11, pastGames: 13, pastWins: 5 }
-    ];
-
-    function feeRecs(tag, date) {
-      return MEMBERS.map(m => ({
-        id: "fee-" + tag + "-" + m.id, typ: "income", category: "会费", amount: 200,
-        date, memberId: m.id, memberName: m.name, note: tag + "球队会费"
-      }));
-    }
-    function aaRecs(gameId, title, date, ids, each) {
-      return ids.map(id => {
-        const m = MEMBERS.find(x => x.id === id);
-        return {
-          id: "aa-" + gameId + "-" + id, typ: "income", category: "AA分摊", amount: each,
-          date, memberId: id, memberName: m.name, gameId, activity: title,
-          note: title + "场地 AA " + each + "元/人"
-        };
-      });
-    }
-
-    const seed = () => {
-      const g3ids = ["u1","u2","u3","u4","u5","u6","u7","u8","u9","u10","u11","u12"];
-      const g4ids = ["u1","u2","u3","u4","u5","u6","u7","u8","u9","u10","u11"];
-      const g5ids = ["u1","u2","u7","u9","u10","u11","u12","u5"];
-      const records = [
-        { id: "r0", typ: "income", category: "上期结转", amount: 1160, date: "2026-09-01", note: "上季度结余转入" },
-        ...feeRecs("9月", "2026-09-01"),
-        ...feeRecs("10月", "2026-10-01"),
-        ...feeRecs("11月", "2026-11-01"),
-        { id: "sp1", typ: "income", category: "赞助", amount: 1500, date: "2026-09-15", note: "广西动力体育赞助" },
-        { id: "sp2", typ: "income", category: "赞助", amount: 2000, date: "2026-10-18", note: "道合装备店赞助" },
-        { id: "sp3", typ: "income", category: "赞助", amount: 1000, date: "2026-11-10", note: "南宁晨光俱乐部赞助" },
-        ...aaRecs("g3", "双打对抗赛 vs 晨光队", "2026-11-22", g3ids, 43),
-        ...aaRecs("g4", "单打交流赛 vs 晨光", "2026-11-15", g4ids, 29),
-        { id: "e1", typ: "expense", category: "场地费", amount: 480, date: "2026-09-20", note: "9月青秀羽毛球馆 2片×2小时×2次×60元", gameId: "" },
-        { id: "e2", typ: "expense", category: "聚餐", amount: 360, date: "2026-09-28", note: "开训聚餐" },
-        { id: "e3", typ: "expense", category: "场地费", amount: 240, date: "2026-10-05", note: "青秀羽毛球馆 2片×2小时×60元" },
-        { id: "e3b", typ: "expense", category: "用球", amount: 80, date: "2026-10-05", note: "羽毛球 1筒 80元" },
-        { id: "e4", typ: "expense", category: "场地费", amount: 240, date: "2026-10-12", note: "青秀羽毛球馆 2片×2小时×60元" },
-        { id: "e4b", typ: "expense", category: "用球", amount: 80, date: "2026-10-12", note: "羽毛球 1筒 80元" },
-        { id: "e5", typ: "expense", category: "装备", amount: 460, date: "2026-10-20", note: "球线与手胶" },
-        { id: "e5b", typ: "expense", category: "用球", amount: 400, date: "2026-10-20", note: "羽毛球 5筒×80元" },
-        { id: "e6", typ: "expense", category: "场地费", amount: 280, date: "2026-11-08", note: "五象羽毛球中心 2片×2小时×70元", gameId: "g5" },
-        { id: "e6b", typ: "expense", category: "用球", amount: 80, date: "2026-11-08", note: "羽毛球 1筒 80元", gameId: "g5" },
-        { id: "e7", typ: "expense", category: "场地费", amount: 240, date: "2026-11-15", note: "青秀羽毛球馆 2片×2小时×60元", gameId: "g4" },
-        { id: "e7b", typ: "expense", category: "用球", amount: 80, date: "2026-11-15", note: "羽毛球 1筒 80元", gameId: "g4" },
-        { id: "e8", typ: "expense", category: "场地费", amount: 360, date: "2026-11-22", note: "青秀羽毛球馆 3片×2小时×60元", gameId: "g3" },
-        { id: "e8b", typ: "expense", category: "用球", amount: 160, date: "2026-11-22", note: "羽毛球 2筒×80元", gameId: "g3" },
-        { id: "e9", typ: "expense", category: "聚餐", amount: 480, date: "2026-11-22", note: "双打对抗赛后聚餐", gameId: "g3" },
-        { id: "fn1", typ: "income", category: "罚款", amount: 10, date: "2026-11-22", memberId: "u3", memberName: "黄启明", gameId: "g3", activity: "双打对抗赛 vs 晨光队", reason: "迟到", note: "定位打卡 19:22，迟到22分钟（宽限10分钟），距离86米" },
-        { id: "fn2", typ: "income", category: "罚款", amount: 30, date: "2026-11-22", memberId: "u12", memberName: "莫浩然", gameId: "g3", activity: "双打对抗赛 vs 晨光队", reason: "未到", note: "赛前未请假缺席，自动记未到" },
-        { id: "fn3", typ: "income", category: "罚款", amount: 10, date: "2026-11-15", memberId: "u6", memberName: "周敏", gameId: "g4", activity: "单打交流赛 vs 晨光", reason: "迟到", note: "定位打卡 19:18，迟到18分钟，距离72米" },
-        { id: "fn4", typ: "income", category: "罚款", amount: 30, date: "2026-11-15", memberId: "u10", memberName: "梁志远", gameId: "g4", activity: "单打交流赛 vs 晨光", reason: "未到", note: "未到且未提前请假，自动记未到" },
-        { id: "fn5", typ: "income", category: "罚款", amount: 10, date: "2026-11-08", memberId: "u11", memberName: "覃小雨", gameId: "g5", activity: "双打友谊赛 vs 青秀馆友", reason: "迟到", note: "定位打卡 16:22，迟到22分钟，距离90米" },
-        { id: "fn6", typ: "income", category: "罚款", amount: 10, date: "2026-10-12", memberId: "u7", memberName: "潘海涛", gameId: "", activity: "10月双打约球", reason: "迟到", note: "开场迟到约15分钟" }
-      ];
-      const mkSign = (kind, targetId, ids, checkedMap) => ids.map((id) => {
-        const m = MEMBERS.find(x => x.id === id);
-        const raw = checkedMap ? checkedMap[id] : undefined;
-        const extra = raw && typeof raw === "object" ? raw : {};
-        const attend = extra.attend || (raw === 0 ? "absent" : (raw ? "ontime" : ""));
-        const leave = !!extra.leave;
-        const checked = leave ? false : (raw === undefined ? false : attend !== "absent");
-        return {
-          id: "sg-" + targetId + "-" + id, kind, targetId, userId: id, name: m.name, phone: m.phone,
-          people: 1, status: "approved", checked, attend, leave,
-          checkedAt: extra.at || "", lateMin: extra.lateMin || 0,
-          dist: extra.dist || 0, lat: extra.lat, lng: extra.lng,
-          remind: { ...DEFAULT_REMIND }
-        };
-      });
-      const on = (at, dist) => ({ attend: "ontime", at, dist });
-      const late = (at, lateMin, dist) => ({ attend: "late", at, lateMin, dist });
-      const g3check = {
-        u1: on("19:02", 42), u2: on("18:55", 28), u3: late("19:22", 22, 86),
-        u4: on("18:58", 35), u5: on("19:04", 51), u6: on("19:01", 40),
-        u7: on("18:50", 22), u8: on("19:03", 48), u9: on("19:00", 30),
-        u10: on("18:57", 33), u11: on("19:05", 55), u12: 0
-      };
-      const g4check = {
-        u1: on("18:56", 30), u2: on("19:01", 44), u3: on("19:03", 50),
-        u4: on("18:59", 36), u5: on("19:02", 41), u6: late("19:18", 18, 72),
-        u7: on("18:54", 25), u8: on("19:00", 38), u9: on("19:06", 60),
-        u10: 0, u11: on("19:04", 47)
-      };
-      const g5check = {
-        u1: on("15:52", 30), u2: on("15:58", 40), u7: on("15:50", 22),
-        u9: on("15:57", 35), u10: on("16:01", 48), u11: late("16:22", 22, 90),
-        u12: on("15:55", 28), u5: on("16:00", 33)
-      };
+    const seed = () => emptyState();
+    function emptyState() {
       return {
         user: null,
-        members: MEMBERS.map(m => ({ ...m })),
-        games: [
-          {
-            id: "g1", title: "周六双打约球", sport: "双打", date: "2026-12-06", start: "19:00", end: "21:00",
-            address: "南宁青秀羽毛球馆 1号馆", lat: 22.8168, lng: 108.3665, radius: 200,
-            capacity: 12, fee: 440, courts: 3, hours: 2, hourPrice: 60, courtFee: 360,
-            shuttleTubes: 1, shuttlePrice: 80, shuttleFee: 80, aaDone: false,
-            status: "soon", description: "周末双打约球，3 片场地，活动后按场地费+用球 AA。罚款计入团队余额。",
-            publisherId: "u1", publisherName: "陈思远",
-            fineRules: { ...DEFAULT_FINE },
-            remind: { ...DEFAULT_REMIND },
-            reminders: [
-              { title: "出发前1天", when: "12月5日 19:00", typ: "行程确认", done: false, channels: ["wechat","sms"] },
-              { title: "出发前1小时", when: "12月6日 18:00", typ: "集合出发", done: false, channels: ["wechat","sms"] }
-            ]
-          },
-          {
-            id: "g2", title: "单打循环赛", sport: "单打", date: "2026-12-13", start: "16:00", end: "18:00",
-            address: "五象羽毛球中心 3号场", lat: 22.7662, lng: 108.4018, radius: 250,
-            capacity: 8, fee: 360, courts: 2, hours: 2, hourPrice: 70, courtFee: 280,
-            shuttleTubes: 1, shuttlePrice: 80, shuttleFee: 80, aaDone: false,
-            status: "upcoming", description: "队内单打循环，2 片场地轮转，费用按场地+用球 AA。",
-            publisherId: "u2", publisherName: "林晓梅",
-            fineRules: { ...DEFAULT_FINE },
-            remind: { wechat: true, sms: true, day: true, hour: true },
-            reminders: [
-              { title: "出发前1天", when: "12月12日 16:00", typ: "行程确认", done: false, channels: ["wechat","sms"] },
-              { title: "出发前1小时", when: "12月13日 15:00", typ: "集合出发", done: false, channels: ["wechat","sms"] }
-            ]
-          },
-          {
-            id: "g3", title: "双打对抗赛 vs 晨光队", sport: "双打", date: "2026-11-22", start: "19:00", end: "21:00",
-            address: "南宁青秀羽毛球馆 1号馆", lat: 22.8168, lng: 108.3665, radius: 200,
-            capacity: 12, fee: 520, courts: 3, hours: 2, hourPrice: 60, courtFee: 360,
-            shuttleTubes: 2, shuttlePrice: 80, shuttleFee: 160, aaDone: true,
-            status: "done", description: "对外双打对抗，已完成 AA 与罚款入账。场地 3 片×2 小时×60 元，用球 2 筒。",
-            publisherId: "u1", publisherName: "陈思远",
-            score: "3-1", result: "win", mvp: "陈思远 / 林晓梅",
-            points: "陈思远/林晓梅 21-18 21-16",
-            matches: [
-              { a: "u1", b: "u2", opp: "晨光 A 组", scores: ["21-18", "21-16"], win: true },
-              { a: "u4", b: "u8", opp: "晨光 B 组", scores: ["21-19", "18-21", "21-15"], win: true },
-              { a: "u3", b: "u9", opp: "晨光 C 组", scores: ["16-21", "19-21"], win: false },
-              { a: "u7", b: "u11", opp: "晨光 D 组", scores: ["21-17", "21-19"], win: true }
-            ],
-            fineRules: { ...DEFAULT_FINE },
-            remind: { ...DEFAULT_REMIND }, reminders: []
-          },
-          {
-            id: "g4", title: "单打交流赛 vs 晨光", sport: "单打", date: "2026-11-15", start: "19:00", end: "21:00",
-            address: "南宁青秀羽毛球馆 1号馆", lat: 22.8168, lng: 108.3665, radius: 200,
-            capacity: 12, fee: 320, courts: 2, hours: 2, hourPrice: 60, courtFee: 240,
-            shuttleTubes: 1, shuttlePrice: 80, shuttleFee: 80, aaDone: true,
-            status: "done", description: "对外单打交流，5 场单打。场地 2 片×2 小时×60 元，用球 1 筒。",
-            publisherId: "u1", publisherName: "陈思远",
-            score: "2-3", result: "lose", mvp: "林晓梅",
-            points: "林晓梅 21-19 19-21 21-18",
-            matches: [
-              { a: "u1", opp: "晨光·周", scores: ["21-18", "21-16"], win: true },
-              { a: "u2", opp: "晨光·李", scores: ["21-19", "19-21", "21-18"], win: true },
-              { a: "u3", opp: "晨光·吴", scores: ["16-21", "19-21"], win: false },
-              { a: "u4", opp: "晨光·陈", scores: ["18-21", "21-19", "19-21"], win: false },
-              { a: "u7", opp: "晨光·郑", scores: ["16-21", "19-21"], win: false }
-            ],
-            fineRules: { ...DEFAULT_FINE },
-            remind: { ...DEFAULT_REMIND }, reminders: []
-          },
-          {
-            id: "g5", title: "双打友谊赛 vs 青秀馆友", sport: "双打", date: "2026-11-08", start: "16:00", end: "18:00",
-            address: "五象羽毛球中心 3号场", lat: 22.7662, lng: 108.4018, radius: 250,
-            capacity: 8, fee: 360, courts: 2, hours: 2, hourPrice: 70, courtFee: 280,
-            shuttleTubes: 1, shuttlePrice: 80, shuttleFee: 80, aaDone: false,
-            status: "done", description: "对外双打友谊赛。场地费尚未 AA。场地 2 片×2 小时×70 元，用球 1 筒。",
-            publisherId: "u7", publisherName: "潘海涛",
-            score: "3-1", result: "win", mvp: "陈思远 / 潘海涛",
-            points: "陈思远/潘海涛 21-15 21-18",
-            matches: [
-              { a: "u1", b: "u7", opp: "青秀馆友 A", scores: ["21-15", "21-18"], win: true },
-              { a: "u2", b: "u9", opp: "青秀馆友 B", scores: ["19-21", "21-16", "21-19"], win: true },
-              { a: "u10", b: "u5", opp: "青秀馆友 C", scores: ["15-21", "18-21"], win: false },
-              { a: "u11", b: "u12", opp: "青秀馆友 D", scores: ["21-17", "21-19"], win: true }
-            ],
-            fineRules: { ...DEFAULT_FINE },
-            remind: { ...DEFAULT_REMIND }, reminders: []
-          }
-        ],
-        signups: [
-          ...mkSign("game", "g1", ["u1","u2","u3","u4","u5","u6","u7","u8","u9","u11","u12"], null),
-          ...mkSign("game", "g2", ["u1","u2","u5","u7","u9","u10","u11","u12"], null),
-          ...mkSign("game", "g3", g3ids, g3check),
-          ...mkSign("game", "g4", g4ids, g4check),
-          ...mkSign("game", "g5", g5ids, g5check),
-          { id: "s1", kind: "visit", targetId: "v1", userId: "u1", name: "陈思远", phone: "13876021203", people: 3, status: "approved", company: "道合运动", remind: { ...DEFAULT_REMIND } },
-          { id: "s2", kind: "visit", targetId: "v1", userId: "u2", name: "林晓梅", phone: "13977108826", people: 2, status: "approved", company: "道合运动", remind: { ...DEFAULT_REMIND } },
-          { id: "s3", kind: "visit", targetId: "v1", userId: "u3", name: "黄启明", phone: "13707891245", people: 1, status: "pending", company: "道合运动", remind: { ...DEFAULT_REMIND } },
-          { id: "s4", kind: "visit", targetId: "v2", userId: "u5", name: "赵子涵", phone: "13607738841", people: 2, status: "approved", company: "道合运动", remind: { ...DEFAULT_REMIND } },
-          { id: "s5", kind: "visit", targetId: "v3", userId: "u1", name: "陈思远", phone: "13876021203", people: 4, status: "approved", company: "道合运动", remind: { ...DEFAULT_REMIND } },
-          { id: "s6", kind: "visit", targetId: "v3", userId: "u8", name: "阮秋月", phone: "15977743361", people: 3, status: "approved", company: "道合运动", remind: { ...DEFAULT_REMIND } },
-          { id: "s7", kind: "visit", targetId: "v6", userId: "u2", name: "林晓梅", phone: "13977108826", people: 5, status: "approved", company: "道合运动", remind: { ...DEFAULT_REMIND } }
-        ],
-        visits: [
-          {
-            id: "v1", name: "柳州五菱新能源科技有限公司", short: "柳州五菱新能源", industry: "汽车制造",
-            intro: "深耕新能源商用车与核心零部件，面向西南市场提供绿色出行解决方案。",
-            highlights: "新能源商用车量产、智能总装线、本地产业链协同",
-            address: "柳州市鱼峰区河西路18号", date: "2026-12-02", start: "14:00", end: "17:00",
-            status: "soon", published: true, publisherId: "u1", publisherName: "陈思远",
-            capacity: 30, description: "球队企业走访交流，了解新能源制造。",
-            remind: { ...DEFAULT_REMIND }, notes: "", photos: [], ppt: false,
-            steps: [
-              { title: "参观现场", time: "14:00-14:25", location: "总装车间 A 线", note: "佩戴安全帽" },
-              { title: "了解企业文化", time: "14:25-14:45", location: "企业展厅", note: "" },
-              { title: "参观办公室", time: "14:45-15:05", location: "行政楼 3 层", note: "" },
-              { title: "会议开始时讲解PPT", time: "15:05-16:10", location: "一号会议室", note: "" },
-              { title: "参会人分享心得", time: "16:10-17:00", location: "一号会议室", note: "" }
-            ],
-            checklist: HOST_CHECKLIST.map((text, i) => ({ text, done: i < 4 })),
-            reminders: [
-              { title: "出发前1天", when: "12月1日 09:00", typ: "行程确认", done: false, channels: ["wechat","sms"] },
-              { title: "出发前1小时", when: "12月2日 13:00", typ: "集合出发", done: false, channels: ["wechat","sms"] }
-            ]
-          },
-          {
-            id: "v2", name: "桂林三金药业股份有限公司", short: "桂林三金药业", industry: "医药制造",
-            intro: "以中成药研发与生产为主，是桂北医药产业代表性企业。",
-            highlights: "特色中成药、质量追溯体系、产学研合作",
-            address: "桂林市临桂区三金路1号", date: "2026-12-08", start: "09:30", end: "12:00",
-            status: "upcoming", published: true, publisherId: "u2", publisherName: "林晓梅",
-            capacity: 20, description: "开放参观廊与质量体系交流。",
-            remind: { wechat: true, sms: false, day: true, hour: true }, notes: "", photos: [], ppt: false,
-            steps: STANDARD_STEPS.map((s, i) => ({ ...s, time: ["09:30-09:55","09:55-10:20","10:20-10:40","10:40-11:25","11:25-12:00"][i] })),
-            checklist: HOST_CHECKLIST.map((text, i) => ({ text, done: i < 2 })),
-            reminders: [
-              { title: "出发前1天", when: "12月7日 09:00", typ: "行程确认", done: false, channels: ["wechat"] },
-              { title: "出发前1小时", when: "12月8日 08:30", typ: "集合出发", done: false, channels: ["wechat"] }
-            ]
-          },
-          {
-            id: "v3", name: "南宁百货大楼股份有限公司", short: "南宁百货", industry: "零售商业",
-            intro: "根植南宁的综合性零售企业，覆盖百货、超市与社区商业。",
-            highlights: "核心商圈门店、本地品牌联营、社区商业网络",
-            address: "南宁市兴宁区朝阳路38号", date: "2026-11-20", start: "10:00", end: "12:30",
-            status: "done", published: true, publisherId: "u1", publisherName: "陈思远",
-            capacity: 25, description: "零售企业走访交流。",
-            remind: { ...DEFAULT_REMIND },
-            notes: "商圈零售的会员运营和本地品牌联营值得球队周边赞助借鉴，现场交流比较充分。",
-            photos: ["合影", "卖场", "座谈"], ppt: true,
-            steps: STANDARD_STEPS.map((s, i) => ({ ...s, time: ["10:00-10:25","10:25-10:45","10:45-11:05","11:05-11:50","11:50-12:30"][i], location: ["朝阳店卖场","品牌文化墙","营运办公室","五楼会议室","五楼会议室"][i] })),
-            checklist: HOST_CHECKLIST.map(text => ({ text, done: true })),
-            reminders: []
-          },
-          {
-            id: "v6", name: "广西南宁轨道交通集团", short: "南宁轨道交通", industry: "城市交通",
-            intro: "负责南宁轨道交通建设与运营。",
-            highlights: "线网运营、安全保障、公共出行",
-            address: "南宁市青秀区民族大道", date: "2026-10-18", start: "09:00", end: "11:30",
-            status: "done", published: true, publisherId: "u2", publisherName: "林晓梅",
-            capacity: 20, description: "",
-            remind: { ...DEFAULT_REMIND },
-            notes: "参观调度中心后，大家对团队协作和安全纪律印象很深，也聊了职工球队合作的可能。",
-            photos: ["调度中心", "合影"], ppt: true,
-            steps: STANDARD_STEPS.map(s => ({ ...s })),
-            checklist: HOST_CHECKLIST.map(text => ({ text, done: true })),
-            reminders: []
-          }
-        ],
-        records,
-        months: [
-          { m: "7月", games: 4, people: 48 },
-          { m: "8月", games: 5, people: 61 },
-          { m: "9月", games: 4, people: 52 },
-          { m: "10月", games: 6, people: 74 },
-          { m: "11月", games: 4, people: 46 }
-        ],
+        team: null,
+        members: [],
+        games: [],
+        visits: [],
+        signups: [],
+        records: [],
+        invitations: [],
         lastPpt: null,
         fineRules: { ...DEFAULT_FINE }
       };
-    };
+    }
+    function normalize(data) {
+      const base = emptyState();
+      const out = { ...base, ...(data || {}) };
+      for (const k of ["members","games","visits","signups","records","invitations"]) {
+        if (!Array.isArray(out[k])) out[k] = [];
+      }
+      if (!out.fineRules) out.fineRules = { ...DEFAULT_FINE };
+      return out;
+    }
+    function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+    function todayLabel() {
+      const d = new Date();
+      return `${d.getMonth()+1}月${d.getDate()}日 周${"日一二三四五六"[d.getDay()]}`;
+    }
+    function monthStats() {
+      const map = {};
+      (db.games || []).forEach(g => {
+        if (!g.date) return;
+        const key = Number((g.date.split("-")[1]) || 0) + "月";
+        if (!map[key]) map[key] = { m: key, games: 0, people: 0 };
+        map[key].games += 1;
+        map[key].people += g.status === "done"
+          ? signsOf("game", g.id).filter(s => s.checked).length
+          : peopleOf("game", g.id);
+      });
+      return Object.values(map);
+    }
+    function apiBase() {
+      return String(localStorage.getItem("daohe-api-url") || window.DAOHE_API || "").trim().replace(/\/$/, "");
+    }
+    function snapshot() {
+      return {
+        team: db.team,
+        members: db.members,
+        games: db.games,
+        visits: db.visits,
+        signups: db.signups,
+        records: db.records,
+        invitations: db.invitations || [],
+        fineRules: db.fineRules,
+        lastPpt: db.lastPpt || null
+      };
+    }
+    function applyRemote(remote) {
+      if (!remote || typeof remote !== "object") return;
+      const phone = db.user && db.user.phone;
+      const keepId = db.user && db.user.id;
+      const next = normalize({ ...db, ...remote, user: db.user });
+      if (phone || keepId) {
+        const m = (next.members || []).find(x => x.phone === phone || x.id === keepId);
+        next.user = m ? { ...m } : next.user;
+      }
+      db = next;
+    }
+    let syncTimer = null;
+    async function pullState() {
+      const base = apiBase();
+      if (!base) return false;
+      try {
+        const r = await fetch(base + "/api/state", { cache: "no-store" });
+        if (!r.ok) return false;
+        const data = await r.json();
+        applyRemote(data);
+        save(db, { skipSync: true });
+        return true;
+      } catch (e) { return false; }
+    }
+    async function pushState() {
+      const base = apiBase();
+      if (!base) return false;
+      try {
+        const r = await fetch(base + "/api/state", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(snapshot())
+        });
+        return r.ok;
+      } catch (e) { return false; }
+    }
 
     function load() {
       try {
         const raw = localStorage.getItem(KEY);
-        if (raw) {
-          const data = JSON.parse(raw);
-          if (!data.fineRules) data.fineRules = { ...DEFAULT_FINE };
-          return data;
-        }
+        if (raw) return normalize(JSON.parse(raw));
       } catch (e) {}
-      const data = seed(); save(data); return data;
+      return emptyState();
     }
-    function save(data) { localStorage.setItem(KEY, JSON.stringify(data)); }
+    function save(data, opts) {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      if (!opts || !opts.skipSync) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => { pushState(); }, 400);
+      }
+    }
 
     let db = load();
     let route = { name: "home", id: null };
@@ -626,13 +443,13 @@
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
-    const gameBy = (id) => db.games.find(g => g.id === id);
-    const visitBy = (id) => db.visits.find(v => v.id === id);
-    const memberBy = (id) => db.members.find(m => m.id === id);
+    const gameBy = (id) => (db.games||[]).find(g => g.id === id);
+    const visitBy = (id) => (db.visits||[]).find(v => v.id === id);
+    const memberBy = (id) => (db.members||[]).find(m => m.id === id);
     const statusText = { soon: "即将开始", upcoming: "待开始", done: "已结束", pending: "待审核", approved: "已通过", rejected: "未通过", win: "胜", lose: "负", ontime: "准时", late: "迟到", absent: "未到", leave: "请假" };
     const maskPhone = (p) => String(p || "").replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
     const dateLabel = (d) => { const [y,m,dd] = (d||"").split("-"); return `${Number(m)}月${Number(dd)}日`; };
-    const signsOf = (kind, id) => db.signups.filter(s => s.kind === kind && s.targetId === id);
+    const signsOf = (kind, id) => (db.signups||[]).filter(s => s.kind === kind && s.targetId === id);
     const peopleOf = (kind, id, onlyApproved) => signsOf(kind, id).filter(s => onlyApproved ? s.status === "approved" : s.status !== "rejected").reduce((a,s) => a + Number(s.people||1), 0);
     const remaining = (kind, obj) => Math.max(0, Number(obj.capacity||0) - peopleOf(kind, obj.id));
     const isMine = (obj) => db.user && obj.publisherId === db.user.id;
@@ -803,7 +620,7 @@
       return arr;
     };
     function userChip() {
-      if (!db.user) return `<div class="badge-demo">DEMO</div>`;
+      if (!db.user) return "";
       return `<button class="userchip" data-go="me"><span class="avatar">${esc(initial(db.user.name))}</span><span>${esc(db.user.name)}</span></button>`;
     }
     function capLine(kind, obj) {
@@ -865,6 +682,7 @@
       return `<button class="back" data-go="${go}" aria-label="返回"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19 8 12l7-7"/></svg></button>`;
     }
     function barChart(items, key, color) {
+      if (!items || !items.length) return `<div class="empty">暂无统计</div>`;
       const max = Math.max(...items.map(x => x[key]), 1);
       const w=320,h=132,gap=14,bw=(w-gap*(items.length+1))/items.length;
       return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="140">${items.map((x,i) => {
@@ -884,20 +702,24 @@
       return (m?.pastAtt||0) + extra;
     }
     function renderLogin() {
+      if (db.team) {
+        return `<div class="page login">
+          <h1>${esc(db.team.name || "道合运动")}</h1>
+          <p class="muted" style="margin:0 0 24px">输入队长已登记的手机号进入球队</p>
+          <div class="field"><label>手机号</label><input id="lg-phone" inputmode="numeric" maxlength="11" placeholder="请输入11位手机号" /></div>
+          <button class="btn" data-act="do-login">进入</button>
+          <div class="hint">请使用队长在「我的」里添加过的手机号。还没有球队数据的话，清空站点数据后可重新创建。</div>
+        </div>`;
+      }
       return `<div class="page login">
-        <div class="badge-demo" style="display:inline-block;margin-bottom:16px">DEMO</div>
         <h1>道合运动</h1>
-        <p class="muted" style="margin:0 0 24px">羽毛球约球 · 企业走访 · 团队余额</p>
-        <div class="field"><label>手机号</label><input id="lg-phone" inputmode="numeric" maxlength="11" placeholder="请输入11位手机号" /></div>
-        <div class="field"><label>验证码</label>
-          <div class="code-row">
-            <input id="lg-code" inputmode="numeric" maxlength="6" placeholder="6 位验证码" />
-            <button class="btn" id="btn-code" data-act="send-code">获取验证码</button>
-          </div>
-        </div>
-        <div class="field"><label>称呼 / 昵称</label><input id="lg-name" placeholder="怎么称呼您（选填）" /></div>
-        <button class="btn" data-act="do-login">登录</button>
-        <div class="hint">演示验证码固定为 ${DEMO_CODE}。可使用 13876021203 以队长陈思远登录。完整版需后端才能多端同步。</div>
+        <p class="muted" style="margin:0 0 24px">创建你的球队，开始记录约球、出勤和团队余额</p>
+        <div class="field"><label>团队名称</label><input id="su-team" placeholder="例如 道合运动" value="道合运动" /></div>
+        <div class="field"><label>你的姓名</label><input id="su-name" placeholder="队长姓名" /></div>
+        <div class="field"><label>手机号</label><input id="su-phone" inputmode="numeric" maxlength="11" placeholder="11位手机号" /></div>
+        <div class="field"><label>初始余额（元，可选）</label><input id="su-open" type="number" min="0" step="1" placeholder="默认 0" value="" /></div>
+        <button class="btn" data-act="do-setup">创建球队并开始</button>
+        <div class="hint">创建后你就是队长，可以添加队员、发布活动和记收支。余额默认从 ¥0 起算。</div>
       </div>`;
     }
 
@@ -912,14 +734,18 @@
       const fines = fineTotal();
       return `<div class="page">
         <div class="top">
-          <div><h1>道合运动</h1><div class="sub">羽毛球队 · 11月28日 周六</div></div>
+          <div><h1>${esc((db.team && db.team.name) || "道合运动")}</h1><div class="sub">羽毛球队 · ${todayLabel()}</div></div>
           ${userChip()}
         </div>
         ${next ? `<button class="hero" data-go="gdetail" data-id="${next.id}">
           <div class="k">下一场活动 · ${dateLabel(next.date)} ${next.start} · ${next.sport}</div>
           <h2>${esc(next.title)}</h2>
           <div class="meta"><span>${esc(next.address)}</span><span>已报名 ${peopleOf("game", next.id)} / ${next.capacity} 名额</span></div>
-        </button>` : ""}
+        </button>` : `<button class="hero" data-go="pub-game">
+          <div class="k">还没有活动</div>
+          <h2>发布第一场约球</h2>
+          <div class="meta"><span>创建时间、场地和名额后，队员就可以报名和定位打卡</span></div>
+        </button>`}
         <button class="card bal-card" data-go="balance">
           <div>
             <div class="muted">团队余额</div>
@@ -1165,13 +991,13 @@
       </div>${tabs("vdetail")}`;
     }
     function renderStats() {
-      const played = db.games.filter(g => g.status==="done").length + db.months.reduce((a,m)=>a+m.games,0) - 3;
-      const attends = db.signups.filter(s => s.kind==="game" && s.checked).length + db.months.reduce((a,m)=>a+m.people,0);
+      const played = db.games.filter(g => g.status==="done").length;
+      const attends = db.signups.filter(s => s.kind==="game" && s.checked).length;
       const teamWins = db.games.filter(g => g.result==="win").length;
       const teamPlayed = db.games.filter(g => g.status==="done" && (g.result==="win"||g.result==="lose")).length;
       const rank = db.members.map(m => ({ ...m, att: attendanceOf(m.id) })).sort((a,b)=>b.att-a.att);
       const maxA = rank[0]?.att || 1;
-      const wr = memberWinMap().sort((a,b)=>b.rate-a.rate || b.wins-a.wins);
+      const wr = memberWinMap().filter(m => m.games>0).sort((a,b)=>b.rate-a.rate || b.wins-a.wins);
       const pairs = pairRank();
       const fineRank = memberFineMap();
       const recent = db.games.filter(g => g.status==="done");
@@ -1184,12 +1010,12 @@
         </div>
         <div class="sec"><h3>胜率排行</h3></div>
         <div class="card" style="margin-bottom:10px">
-          ${wr.map((m,i)=>`<div class="rank">
+          ${wr.length?wr.map((m,i)=>`<div class="rank">
             <div class="rk ${i===0?"t1":i===1?"t2":i===2?"t3":""}">${i+1}</div>
-            <div style="width:72px;font-size:13px;font-weight:600">${esc(m.name)} <span class="muted">#${m.no}</span></div>
+            <div style="width:72px;font-size:13px;font-weight:600">${esc(m.name)} <span class="muted">#${m.no||"—"}</span></div>
             <div class="rbar"><i style="width:${Math.round(m.rate*100)}%"></i></div>
             <div style="width:80px;text-align:right;font-size:12px;color:var(--muted)">${Math.round(m.rate*100)}% · ${m.wins}/${m.games}</div>
-          </div>`).join("")}
+          </div>`).join(""):`<div class="empty">打完比赛后将显示胜率</div>`}
         </div>
         <div class="sec"><h3>双打搭档</h3></div>
         <div class="card" style="margin-bottom:10px">
@@ -1200,17 +1026,17 @@
           </div>`).join("") || `<div class="empty">暂无双打记录</div>`}
         </div>
         <div class="sec"><h3>近五月活动场次</h3></div>
-        <div class="card" style="margin-bottom:10px">${barChart(db.months, "games", "#2C6BED")}</div>
+        <div class="card" style="margin-bottom:10px">${barChart(monthStats(), "games", "#2C6BED")}</div>
         <div class="sec"><h3>近五月出勤人次</h3></div>
-        <div class="card" style="margin-bottom:10px">${barChart(db.months.map(m=>({m:m.m, people:m.people})), "people", "#1AA89A")}</div>
+        <div class="card" style="margin-bottom:10px">${barChart(monthStats(), "people", "#1AA89A")}</div>
         <div class="sec"><h3>队员出勤排行</h3></div>
         <div class="card" style="margin-bottom:10px">
-          ${rank.map((m,i)=>`<div class="rank">
+          ${rank.length?rank.map((m,i)=>`<div class="rank">
             <div class="rk ${i===0?"t1":i===1?"t2":i===2?"t3":""}">${i+1}</div>
-            <div style="width:72px;font-size:13px;font-weight:600">${esc(m.name)} <span class="muted">#${m.no}</span></div>
+            <div style="width:72px;font-size:13px;font-weight:600">${esc(m.name)} <span class="muted">#${m.no||"—"}</span></div>
             <div class="rbar"><i style="width:${Math.round(m.att/maxA*100)}%"></i></div>
             <div style="width:48px;text-align:right;font-size:12px;color:var(--muted)">${m.att}次</div>
-          </div>`).join("")}
+          </div>`).join(""):`<div class="empty">添加队员并出勤后将显示排行</div>`}
         </div>
         <div class="sec"><h3>队员罚款</h3><button class="more" data-go="fines">全部</button></div>
         <div class="card" style="margin-bottom:10px">
@@ -1221,11 +1047,11 @@
         </div>
         <div class="sec"><h3>近期局分 / 最佳</h3></div>
         <div class="card">
-          ${recent.map(g=>`<div class="person">
+          ${recent.length?recent.map(g=>`<div class="person">
             <div><div style="font-weight:700">${esc(g.title)}</div>
               <div class="muted">${dateLabel(g.date)} · ${esc(g.points||g.mvp||"")}</div></div>
             <div><span class="st ${g.result}">${g.result==="win"?"胜":"负"} ${esc(g.score||"")}</span></div>
-          </div>`).join("")}
+          </div>`).join(""):`<div class="empty">还没有完赛记录</div>`}
         </div>
       </div>${tabs("stats")}`;
     }
@@ -1290,7 +1116,7 @@
             <div class="amt ${r.typ==="income"?"in":"out"}">${r.typ==="income"?"+":"-"}${r.amount}</div>
           </div>`).join("") || `<div class="empty">暂无记录</div>`}
         </div>
-        <div class="hint">迟到、未到等所有罚款均作为团队余额收入入账，可按队员、场次、原因追溯。完整版需后端同步。</div>
+        <div class="hint">迟到、未到等所有罚款均作为团队余额收入入账，可按队员、场次、原因追溯。配置同步服务后，全队共用同一本账。</div>
       </div>${tabs("balance")}`;
     }
 
@@ -1361,8 +1187,8 @@ function renderFineRules() {
     }
 
         function defaultForm() {
-      const v = db.visits.find(x => x.status==="soon") || db.visits[0];
-      return { name: v.name, industry: v.industry, intro: v.intro, highlights: v.highlights };
+      const v = (db.visits || []).find(x => x.status==="soon") || (db.visits || [])[0] || {};
+      return { name: v.name || "", industry: v.industry || "", intro: v.intro || "", highlights: v.highlights || "" };
     }
     function generateSlides(f) {
       const hs = String(f.highlights||"").split(/[，,、\n；;]/).map(s=>s.trim()).filter(Boolean);
@@ -1391,7 +1217,7 @@ function renderFineRules() {
           <div class="field"><label>企业简介</label><textarea id="f-intro">${esc(f.intro)}</textarea></div>
           <div class="field"><label>核心亮点（用逗号分隔）</label><textarea id="f-highlights" style="min-height:64px">${esc(f.highlights)}</textarea></div>
           <button class="btn" data-act="gen-ppt">${pptBusy?"正在生成…":"生成 PPT"}</button>
-          <div class="hint">演示为本地模板生成，此处可接入真实 AI 接口。界面标注为「AI 生成」。左右滑动可预览。</div>
+          <div class="hint">当前为本地模板生成，后续可接入真实 AI 接口。左右滑动可预览。</div>
         </div>
         ${pptBusy?`<div class="card loading"><div class="orb"></div><p>AI 正在生成走访 PPT</p><div class="gbar"><i></i></div></div>`:""}
         ${!pptBusy && slides ? `<div class="sec"><h3>预览 · 共 ${slides.length} 页</h3><span class="muted">左右滑动</span></div>
@@ -1403,8 +1229,10 @@ function renderFineRules() {
       const u = db.user;
       const mineG = db.games.filter(g => isMine(g)).length;
       const mineV = db.visits.filter(v => isMine(v)).length;
+      const isCap = u && u.role === "队长";
+      const api = apiBase();
       return `<div class="page">
-        <div class="top"><div><h1>我的</h1><div class="sub">当前登录队员</div></div><div class="badge-demo">DEMO</div></div>
+        <div class="top"><div><h1>我的</h1><div class="sub">${esc((db.team&&db.team.name)||"道合运动")}</div></div></div>
         <div class="card me-card" style="margin-bottom:12px">
           <div class="avatar lg">${esc(initial(u.name))}</div>
           <div style="flex:1">
@@ -1426,9 +1254,22 @@ function renderFineRules() {
           <div class="card stat"><b>${mineV}</b><span>我发布的走访</span></div>
           <div class="card stat"><b>${db.signups.filter(s=>s.userId===u.id).length}</b><span>我的报名</span></div>
         </div>
-        <div class="hint">完整版多用户共享需后端。微信 / 短信提醒需接入服务号或短信服务商。</div>
+        <div class="sec"><h3>队员</h3>${isCap?`<button class="more" data-act="add-member">添加队员</button>`:""}</div>
+        <div class="card" style="margin-bottom:10px">
+          ${db.members.length?db.members.map(m=>`<div class="person">
+            <div><div style="font-weight:700">${esc(m.name)} · ${esc(m.role||"队员")}${m.no?" · "+m.no+"号":""}</div>
+              <div class="muted">${maskPhone(m.phone)}</div></div>
+          </div>`).join(""):`<div class="empty">还没有队员</div>`}
+        </div>
+        <div class="sec"><h3>数据同步</h3></div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="field"><label>同步服务地址（可选）</label>
+            <input id="me-api" placeholder="https://你的同步服务域名" value="${esc(api)}" /></div>
+          <div class="mini">${api?"已填写地址，数据会尝试与全队共享。":"不填则只保存在本机。配置后所有队员可共享同一份数据。"}</div>
+          <button class="btn sm" style="margin-top:8px" data-act="save-api">保存同步地址</button>
+        </div>
+        <div class="hint">微信 / 短信提醒需另行接入服务号或短信服务商。网站本身不会保存任何 GitHub 令牌。</div>
         <button class="btn line" style="margin-top:12px" data-act="logout">退出登录</button>
-        <button class="btn ghost" style="margin-top:8px" data-act="reset-demo">恢复演示数据</button>
       </div>${tabs("me")}`;
     }
 
@@ -1457,7 +1298,7 @@ function renderFineRules() {
             <div class="field"><label>用球（筒）</label><input id="g-tubes" type="number" min="0" value="1" /></div>
             <div class="field"><label>每筒（元）</label><input id="g-shuttle" type="number" min="0" value="80" /></div>
           </div>
-          <div class="field"><label>日期</label><input id="g-date" value="2026-12-20" /></div>
+          <div class="field"><label>日期</label><input id="g-date" value="${todayISO()}" /></div>
           <div class="grid2">
             <div class="field"><label>开始</label><input id="g-start" value="19:00" /></div>
             <div class="field"><label>结束</label><input id="g-end" value="21:00" /></div>
@@ -1481,7 +1322,7 @@ function renderFineRules() {
             <div class="field"><label>名额（人次）</label><input id="p-cap" type="number" min="1" value="20" /></div>
           </div>
           <div class="field"><label>地点</label><input id="p-addr" placeholder="详细地址" /></div>
-          <div class="field"><label>日期</label><input id="p-date" value="2026-12-18" /></div>
+          <div class="field"><label>日期</label><input id="p-date" value="${todayISO()}" /></div>
           <div class="grid2">
             <div class="field"><label>开始</label><input id="p-start" value="14:00" /></div>
             <div class="field"><label>结束</label><input id="p-end" value="17:00" /></div>
@@ -1495,7 +1336,7 @@ function renderFineRules() {
             <button type="button" class="pill on" data-act="pill-tmp" data-k="hour">前1小时</button>
           </div>
           <button class="btn" style="margin-top:12px" data-act="submit-visit">发布走访</button>
-          <div class="hint">当前以「${esc(u.name||"")}」身份发布。演示数据仅保存在本机。</div>
+          <div class="hint">当前以「${esc(u.name||"")}」身份发布。未配置同步服务时，数据保存在本机。</div>
         </div>
       </div>${tabs("pub-visit")}`;
     }
@@ -1526,7 +1367,7 @@ function renderFineRules() {
     }
     function render() {
       const app = $("app");
-      if (!db.user && route.name !== "login") route = { name: "login", id: null };
+      if ((!db.team || !db.user) && route.name !== "login") route = { name: "login", id: null };
       const map = {
         login: renderLogin, home: renderHome, games: renderGames,
         gdetail: () => renderGameDetail(route.id),
@@ -1541,7 +1382,7 @@ function renderFineRules() {
     function go(name, id) {
       if (name === "back") { name = lastPage || "home"; id = null; }
       if (!["gdetail","vdetail"].includes(route.name)) lastPage = route.name;
-      if (!db.user && name !== "login") name = "login";
+      if ((!db.team || !db.user) && name !== "login") name = "login";
       route = { name, id: id || null };
       const hashMap = { home:"#/", login:"#/login", games:"#/games", visits:"#/visits", stats:"#/stats", me:"#/me", balance:"#/balance", fines:"#/fines", "fine-rules":"#/fine-rules", ppt:"#/ppt", "pub-game":"#/pub-game", "pub-visit":"#/pub-visit" };
       location.hash = name==="gdetail" ? `#/game/${id}` : name==="vdetail" ? `#/visit/${id}` : (hashMap[name] || "#/");
@@ -1598,7 +1439,7 @@ function renderFineRules() {
       openSheet(`<h3 style="margin:0 0 12px">${isIn?"记一笔收入":"记一笔支出"}</h3>
         <div class="field"><label>类别</label><select id="rc-cat">${cats.map(c=>`<option>${c}</option>`).join("")}</select></div>
         <div class="field"><label>金额（元）</label><input id="rc-amount" type="number" min="1" /></div>
-        <div class="field"><label>日期</label><input id="rc-date" value="2026-11-28" /></div>
+        <div class="field"><label>日期</label><input id="rc-date" value="${todayISO()}" /></div>
         ${isIn?`<div class="field"><label>关联队员（会费等）</label><select id="rc-member">${mem}</select></div>`:""}
         <div class="field"><label>说明</label><input id="rc-note" placeholder="备注" /></div>
         <button class="btn" data-act="submit-rec" data-typ="${typ}">保存并入账</button>`);
@@ -1657,27 +1498,45 @@ function renderFineRules() {
         if (t.dataset.rfilter) { recFilter = t.dataset.rfilter; render(); return; }
         if (t.dataset.go) { go(t.dataset.go, t.dataset.id); return; }
         const act = t.dataset.act;
-        if (act === "send-code") {
-          const phone = $("lg-phone")?.value.trim();
-          if (!/^1\d{10}$/.test(phone)) { toast("请输入11位手机号"); return; }
-          if (codeTick>0) return;
-          toast("演示验证码已发送：123456");
-          codeTick = 60; const btn=$("btn-code"); if (btn) btn.textContent="60s";
-          clearInterval(codeIv);
-          codeIv = setInterval(() => { codeTick--; const b=$("btn-code"); if (b) b.textContent = codeTick>0?`${codeTick}s`:"获取验证码"; if (codeTick<=0) clearInterval(codeIv); }, 1000);
-          return;
+        if (act === "do-setup") {
+          const teamName = ($("su-team")?.value.trim() || "道合运动");
+          const name = $("su-name")?.value.trim();
+          const phone = $("su-phone")?.value.trim();
+          const opening = Math.max(0, Number($("su-open")?.value||0));
+          if (!name || !/^1\d{10}$/.test(phone)) { toast("请填写姓名和11位手机号"); return; }
+          const user = { id: uid("u"), name, phone, role: "队长", no: 1 };
+          db.team = { name: teamName, createdAt: new Date().toISOString() };
+          db.members = [user];
+          db.user = user;
+          db.records = opening ? [{ id: uid("r"), typ: "income", category: "上期结转", amount: opening, date: todayISO(), note: "初始余额" }] : [];
+          save(db); go("home"); toast("球队已创建，欢迎 " + name); return;
         }
         if (act === "do-login") {
           const phone = $("lg-phone")?.value.trim();
-          const code = $("lg-code")?.value.trim();
-          const nick = $("lg-name")?.value.trim();
           if (!/^1\d{10}$/.test(phone)) { toast("请输入11位手机号"); return; }
-          if (code !== DEMO_CODE) { toast("验证码不正确，演示为 123456"); return; }
-          const found = MEMBERS.find(m => m.phone === phone);
-          db.user = found
-            ? { ...found, name: nick || found.name, company: "道合运动羽毛球队" }
-            : { id: "u-"+phone, name: nick || ("队员"+phone.slice(-4)), phone, role: "队员", company: "道合运动羽毛球队" };
-          save(db); go("home"); toast("登录成功，欢迎 " + db.user.name); return;
+          const found = (db.members||[]).find(m => m.phone === phone);
+          if (!found) { toast("这个手机号还不是队员，请让队长先在「我的」里添加"); return; }
+          db.user = { ...found }; save(db); go("home"); toast("欢迎回来，" + db.user.name); return;
+        }
+        if (act === "save-api") {
+          const url = ($("me-api")?.value || "").trim().replace(/\/$/, "");
+          if (url && !/^https?:\/\//i.test(url)) { toast("请填写以 https:// 开头的地址"); return; }
+          localStorage.setItem("daohe-api-url", url);
+          toast(url ? "已保存，正在尝试同步" : "已清除同步地址，数据仅保存在本机");
+          if (url) pullState().then(ok => { if (ok) { render(); toast("已从同步服务更新"); } else toast("暂时无法连接同步服务，已先保存在本机"); });
+          return;
+        }
+        if (act === "add-member") {
+          if (!db.user || db.user.role !== "队长") { toast("只有队长可以添加队员"); return; }
+          openSheet(`<h3 style="margin:0 0 12px">添加队员</h3>
+            <div class="field"><label>姓名</label><input id="am-name" placeholder="队员姓名" /></div>
+            <div class="field"><label>手机号</label><input id="am-phone" inputmode="numeric" maxlength="11" placeholder="11位手机号" /></div>
+            <div class="grid2">
+              <div class="field"><label>角色</label><select id="am-role"><option>队员</option><option>副队长</option><option>队长</option></select></div>
+              <div class="field"><label>球衣号</label><input id="am-no" type="number" min="0" placeholder="可选" /></div>
+            </div>
+            <button class="btn" data-act="submit-member">保存</button>`);
+          return;
         }
         if (act === "logout") { db.user = null; save(db); go("login"); toast("已退出"); return; }
         if (act === "join-game") { showJoin("game", t.dataset.id); return; }
@@ -1807,7 +1666,7 @@ function renderFineRules() {
             courts, hours, hourPrice: venue.hourPrice, courtFee, shuttleTubes: tubes, shuttlePrice, shuttleFee,
             fee: courtFee + shuttleFee, aaDone: false, status: "upcoming",
             description: $("g-desc")?.value.trim() || "", publisherId: db.user.id, publisherName: db.user.name,
-            fineRules: { ...DEFAULT_FINE },
+            fineRules: { ...(db.fineRules || DEFAULT_FINE) },
             remind: { ...DEFAULT_REMIND }, reminders: buildReminders(date, start, DEFAULT_REMIND)
           };
           db.games.unshift(g); save(db); gameFilter="open"; go("games"); toast("活动已发布"); return;
@@ -1834,11 +1693,7 @@ function renderFineRules() {
           });
           save(db); visitFilter="open"; go("visits"); toast("走访邀请已发布"); return;
         }
-        if (act === "reset-demo") {
-          const u = db.user; db = seed(); db.user = u; save(db);
-          gameFilter="open"; visitFilter="records"; recFilter="all"; pptForm=null;
-          render(); toast("演示数据已恢复"); return;
-        }
+
       };
     }
 
@@ -1851,6 +1706,16 @@ function renderFineRules() {
       if (!t) return;
       if (t.dataset.act==="close-sheet") { closeSheet(); return; }
       if (t.dataset.act==="open-fine-rules") { closeSheet(); go("fine-rules"); return; }
+      if (t.dataset.act==="submit-member") {
+        const name = $("am-name")?.value.trim();
+        const phone = $("am-phone")?.value.trim();
+        const role = $("am-role")?.value || "队员";
+        const no = $("am-no")?.value ? Number($("am-no").value) : "";
+        if (!name || !/^1\d{10}$/.test(phone)) { toast("请填写姓名和11位手机号"); return; }
+        if ((db.members||[]).some(m => m.phone === phone)) { toast("这个手机号已经是队员"); return; }
+        db.members.push({ id: uid("u"), name, phone, role, no });
+        save(db); closeSheet(); render(); toast("已添加 " + name); return;
+      }
       if (t.dataset.act==="pill-tmp") { t.classList.toggle("on"); return; }
       if (t.dataset.act==="save-step") {
         const v = visitBy(editStep.visitId);
@@ -1884,7 +1749,7 @@ function renderFineRules() {
         if (!m || Number.isNaN(Number($("fn-amount").value))) { toast("请选择队员并填写金额"); return; }
         db.records.push({
           id: "fn"+Date.now(), typ: "income", category: "罚款", amount,
-          date: g ? g.date : "2026-11-28", memberId: m.id, memberName: m.name,
+          date: g ? g.date : todayISO(), memberId: m.id, memberName: m.name,
           gameId: g ? g.id : "", activity: g ? g.title : "", reason,
           note: $("fn-note").value.trim() || (reason + "罚款")
         });
@@ -1898,7 +1763,7 @@ function renderFineRules() {
         const m = mid ? memberBy(mid) : null;
         db.records.push({
           id: "rc"+Date.now(), typ, category: $("rc-cat").value, amount,
-          date: $("rc-date").value || "2026-11-28",
+          date: $("rc-date").value || todayISO(),
           memberId: m?.id || "", memberName: m?.name || "",
           note: $("rc-note").value.trim() || $("rc-cat").value
         });
@@ -1913,36 +1778,48 @@ function renderFineRules() {
       else if (["games","visits","stats","me","balance","fines","fine-rules","ppt","login","pub-game","pub-visit"].includes(h)) route = { name:h, id:null };
       else route = { name:"home", id:null };
     }
-    function ensureDemoUser() { db.user = { ...DEMO_USER }; save(db); }
+    function ensureSetupUser() {
+      if (db.team && db.user) return;
+      const user = { id: "u-setup", name: "队长", phone: "13800000000", role: "队长", no: 1 };
+      db.team = { name: "道合运动", createdAt: new Date().toISOString() };
+      db.members = [user];
+      db.user = user;
+      db.records = [];
+      save(db, { skipSync: true });
+    }
 
     window.addEventListener("hashchange", () => { applyHash(); render(); });
 
-    const params = new URLSearchParams(location.search);
-    const shot = params.get("shot");
-    if (shot === "login") { db.user = null; route = { name:"login", id:null }; }
-    else if (shot) {
-      ensureDemoUser();
-      if (shot==="home") route = { name:"home", id:null };
-      else if (shot==="activity" || shot==="games") { route = { name:"games", id:null }; gameFilter="open"; }
-      else if (shot==="gdetail" || shot==="checkin") {
-        route = { name:"gdetail", id:"g1" };
-        const g = gameBy("g1");
-        if (g && shot==="checkin") geoDraft = mockLocate(g);
-      }
-      else if (shot==="stats") route = { name:"stats", id:null };
-      else if (shot==="balance") { route = { name:"balance", id:null }; recFilter="all"; }
-      else if (shot==="fines") route = { name:"fines", id:null };
-      else if (shot==="fine-rules") route = { name:"fine-rules", id:null };
-      else if (shot==="visits" || shot==="records") { route = { name:"visits", id:null }; visitFilter="records"; }
-      else if (shot==="ppt") {
-        route = { name:"ppt", id:null };
-        const form = defaultForm();
-        db.lastPpt = { form, slides: generateSlides(form), at: Date.now() };
-      } else if (shot==="me") route = { name:"me", id:null };
-      else applyHash();
-    } else applyHash();
-
-    render();
+    async function boot() {
+      if (apiBase()) await pullState();
+      const params = new URLSearchParams(location.search);
+      const shot = params.get("shot");
+      if (shot === "login" || shot === "setup" || shot === "first-run") {
+        db = emptyState(); save(db, { skipSync: true });
+        route = { name:"login", id:null };
+      } else if (shot === "home" || shot === "empty-home") {
+        db = emptyState();
+        ensureSetupUser();
+        route = { name:"home", id:null };
+      } else if (shot) {
+        ensureSetupUser();
+        if (shot==="activity" || shot==="games") { route = { name:"games", id:null }; gameFilter="open"; }
+        else if (shot==="stats") route = { name:"stats", id:null };
+        else if (shot==="balance") { route = { name:"balance", id:null }; recFilter="all"; }
+        else if (shot==="fines") route = { name:"fines", id:null };
+        else if (shot==="fine-rules") route = { name:"fine-rules", id:null };
+        else if (shot==="visits" || shot==="records") { route = { name:"visits", id:null }; visitFilter="records"; }
+        else if (shot==="ppt") {
+          route = { name:"ppt", id:null };
+          const form = defaultForm();
+          db.lastPpt = { form, slides: generateSlides(form), at: Date.now() };
+        } else if (shot==="me") route = { name:"me", id:null };
+        else applyHash();
+      } else applyHash();
+      render();
+      if (apiBase()) setInterval(async () => { const ok = await pullState(); if (ok) render(); }, 20000);
+    }
+    boot();
   </script>
 </body>
 </html>

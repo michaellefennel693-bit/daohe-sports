@@ -1,0 +1,10 @@
+name = "daohe-sports-relay"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# 部署前在 Cloudflare 控制台或 wrangler secret 中配置：
+#   wrangler secret put GITHUB_TOKEN
+#   wrangler secret put TEAM_KEY          # 可选
+#
+# 以及 [vars]
+# GITHUB_REPO = "michaellefennel693-bit/daohe-sports-data"
